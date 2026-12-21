@@ -23,7 +23,14 @@
   const minuscule = (t) => t[0].toLowerCase() + t.slice(1);
   const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
 
+  /* les sources : une ligne sous le texte, et sur petit écran un pli « Sources (n) » */
   function ligneSources(noms) {
+    const lien = (n) => el("a", { href: R.sources[n].url, target: "_blank", rel: "noopener noreferrer" }, espaces(R.sources[n].nom));
+    return el("div", { class: "sources-bloc" }, sourcesLigne(noms),
+      el("details", { class: "sources-pli" }, el("summary", {}, "Sources (" + noms.length + ")"),
+        el("ul", {}, noms.map((n) => el("li", {}, lien(n), ", vérifié le " + R.sources[n].verifie)))));
+  }
+  function sourcesLigne(noms) {
     const p = el("p", { class: "source" });
     noms.forEach((n, i) => {
       const s = R.sources[n];
@@ -169,7 +176,7 @@
     return [el("p", {}, el("strong", {}, ligne)), el("p", {}, texte(cat))];
   }
   function revenus(q, message, barre) {
-    const champ = el("input", { id: "total", type: "text", inputmode: "numeric", autocomplete: "off", spellcheck: "false", "aria-describedby": "q-message total-aide" });
+    const champ = el("input", { id: "total", type: "text", inputmode: "numeric", enterkeyhint: "next", autocomplete: "off", spellcheck: "false", "aria-describedby": "q-message total-aide" });
     champ.value = etat.revenuTexte;
     const calcul = el("div", { class: "calcul", "aria-live": "polite" });
     const sorte = el("output", { id: "charge", "aria-live": "polite" }, String(etat.aCharge));
